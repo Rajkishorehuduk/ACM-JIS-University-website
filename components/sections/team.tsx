@@ -14,6 +14,7 @@ type TeamMember = {
 
 const teamData: Record<
   | "studentCoordinator"
+  | "facultySponsor"
   | "facultyCoordinators"
   | "facultyMembers"
   | "executiveBoard"
@@ -25,22 +26,25 @@ const teamData: Record<
   studentCoordinator: [
     {
       name: "Mr. Achyut Mitra",
-      role: "Student Coordinator",
+      role: "Faculty Member",
       designation: "M.Tech, CSE",
       image: "/team/achyut-mitra.jpg",
     },
   ],
 
-  facultyCoordinators: [
+  facultySponsor: [
     {
       name: "Dr. Paramita Sarkar",
-      role: "Faculty Coordinator",
+      role: "Faculty Sponsor",
       designation: "Assistant Professor, CSE",
       image: "/team/paramita-sarkar.jpg",
     },
+  ],
+
+  facultyCoordinators: [
     {
       name: "Dr. Abhrendu Bhattacharya",
-      role: "Faculty Coordinator",
+      role: "Faculty Member",
       designation: "Assistant Professor, CSE",
       image: "/team/abhrendu-bhattacharya.jpg",
     },
@@ -65,20 +69,26 @@ const teamData: Record<
     {
       name: "Ridhirup Ghosh",
       role: "Chairperson",
-      designation: "Student Leader",
+      designation: "Student",
       image: "/team/ridhirup-ghosh.jpg",
     },
     {
       name: "Sneha Majumdar",
       role: "Vice Chairperson",
-      designation: "Student Leader",
+      designation: "Student",
       image: "/team/sneha-majumdar.jpg",
     },
     {
       name: "Rakesh Nandi",
       role: "Treasurer",
-      designation: "Student Leader",
+      designation: "Student",
       image: "/team/rakesh-nandi.jpg",
+    },
+    {
+      name: "Soumyadip Banerjee",
+      role: "Joint Treasurer",
+      designation: "Student",
+      image: "/team/soumyadip-banerjee.jpg",
     },
   ],
 
@@ -86,19 +96,19 @@ const teamData: Record<
     {
       name: "Utsab Ghoshal",
       role: "Web Admin",
-      designation: "Technical Lead",
+      designation: "student",
       image: "/team/utsab-ghoshal.jpg",
     },
     {
       name: "Aditya Jha",
       role: "Co-Web Admin",
-      designation: "Technical Team",
+      designation: "student",
       image: "/team/aditya-jha.jpg",
     },
     {
       name: "Rajkishore Huduk",
       role: "Co-Web Admin",
-      designation: "Technical Team",
+      designation: "student",
       image: "/team/rajkishore-huduk.jpg",
     },
   ],
@@ -107,13 +117,13 @@ const teamData: Record<
     {
       name: "Souvik Karmakar",
       role: "Postman",
-      designation: "Communication Team",
+      designation: "Student",
       image: "/team/souvik-karmakar.jpg",
     },
     {
       name: "Anindita Bhattacharya",
       role: "Postman",
-      designation: "Communication Team",
+      designation: "Student",
       image: "/team/anindita-bhattacharya.jpg",
     },
   ],
@@ -121,21 +131,21 @@ const teamData: Record<
   executiveMembers: [
     {
       name: "Pritam Bhuin",
-      role: "Executive Member",
-      designation: "Student Member",
+      role: "Team Member",
+      designation: "Student",
       image: "/team/Pritam Bhuin.jpg",
     },
     {
-      name: "Soumyadip Banerjee",
-      role: "Executive Member",
-      designation: "Student Member",
-      image: "/team/soumyadip-banerjee.jpg",
+      name: "Haranath Khan",
+      role: "Team Member",
+      designation: "Student",
+      image: "/team/haranath-khan.jpg",
     },
     {
-      name: "Haranath Khan",
-      role: "Executive Member",
-      designation: "Student Member",
-      image: "/team/haranath-khan.jpg",
+      name: "Upama Pradhan",
+      role: "Team Member",
+      designation: "Student",
+      image: "/team/upama-pradhan.jpg",
     },
   ],
 }
@@ -155,47 +165,29 @@ type TeamSectionConfig = {
 
 const featuredSections: TeamSectionConfig[] = [
   {
-    key: "studentCoordinator",
-    title: "Student Coordinator",
-    members: teamData.studentCoordinator,
-  },
-  {
-    key: "facultyCoordinators",
-    title: "Faculty Coordinators",
-    members: teamData.facultyCoordinators,
+    key: "facultySponsor",
+    title: "Faculty Sponsor",
+    members: teamData.facultySponsor,
   },
   {
     key: "executiveBoard",
     title: "Executive Board",
     members: teamData.executiveBoard,
   },
-  {
-    key: "webAdmin",
-    title: "Web Development Team",
-    members: primaryWebTeamMembers,
-  },
 ]
 
 const extendedSections: TeamSectionConfig[] = [
   {
-    key: "webTeamExtended",
-    title: "Web Development Team",
-    members: extendedWebTeamMembers,
-  },
-  {
-    key: "facultyMembers",
-    title: "Faculty Members",
-    members: teamData.facultyMembers,
-  },
-  {
-    key: "communicationTeam",
-    title: "Communication Team",
-    members: teamData.postmen,
-  },
-  {
-    key: "executiveMembers",
-    title: "Executive Members",
-    members: teamData.executiveMembers,
+    key: "teamMembers",
+    title: "Team Members",
+    members: [
+      ...teamData.studentCoordinator,
+      ...teamData.facultyCoordinators,
+      ...teamData.webTeam,
+      ...teamData.facultyMembers,
+      ...teamData.postmen,
+      ...teamData.executiveMembers,
+    ],
   },
 ]
 
