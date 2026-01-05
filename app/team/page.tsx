@@ -300,6 +300,14 @@ export default function FullTeamPage() {
             <TeamSection key={section.key} title={section.title} members={section.members} />
           ))}
       </div>
+
+      {isAuthenticated && (
+        <div className="mt-16 flex justify-center">
+          <Button className="bg-blue-600 hover:bg-blue-700 px-8 py-3 text-base">
+            Add/Manage Members
+          </Button>
+        </div>
+      )}
     </div>
     </>
   )
