@@ -73,6 +73,11 @@ export default function AdminLoginPage() {
 
         {/* Login form card */}
         <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl" suppressHydrationWarning>
+          {error && (
+            <div className="mb-4 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-600">
+              {error}
+            </div>
+          )}
           <form onSubmit={handleSubmit} className="space-y-6" suppressHydrationWarning>
             {/* Username field */}
             <div className="space-y-2">
