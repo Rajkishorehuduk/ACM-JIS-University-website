@@ -253,7 +253,9 @@ export default function FullTeamPage() {
   const [isExpanded, setIsExpanded] = React.useState(false)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16">
+    <>
+      <SiteHeader />
+      <div className="mx-auto max-w-6xl px-4 py-16">
       <div className="mb-10 flex items-center justify-between">
         <h1 className="text-pretty text-4xl font-bold tracking-tight">Meet Our Team</h1>
         <Link href="/" className="text-primary underline underline-offset-4">
@@ -297,5 +299,6 @@ export default function FullTeamPage() {
           ))}
       </div>
     </div>
+    </>
   )
 }
