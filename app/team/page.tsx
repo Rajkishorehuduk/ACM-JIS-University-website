@@ -252,12 +252,7 @@ function TeamSection({ title, members }: { title: string; members: TeamMember[] 
 
 export default function FullTeamPage() {
   const [isExpanded, setIsExpanded] = React.useState(false)
-  const [isMounted, setIsMounted] = React.useState(false)
   const { isAuthenticated } = useAuth()
-
-  React.useEffect(() => {
-    setIsMounted(true)
-  }, [])
 
   return (
     <>
