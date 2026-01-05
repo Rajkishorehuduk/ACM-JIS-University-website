@@ -89,6 +89,7 @@ export default function AdminLoginPage() {
             <Button
               type="submit"
               disabled={isLoading}
+              suppressHydrationWarning
               className="login-button w-full bg-blue-600 px-6 py-3 text-base font-bold text-white transition-all hover:bg-blue-700 disabled:opacity-50"
             >
               {isLoading ? "Logging in..." : "LOG IN"}
