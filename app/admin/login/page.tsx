@@ -34,6 +34,17 @@ export default function AdminLoginPage() {
         <div className="absolute left-1/3 bottom-1/4 h-3 w-3 rounded-full bg-blue-400 opacity-35" />
       </div>
 
+      {/* Back button */}
+      <div className="absolute top-4 left-4 z-20">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-lg bg-white/80 backdrop-blur px-4 py-2 text-sm font-medium text-gray-700 hover:bg-white transition-colors"
+        >
+          <span>←</span>
+          <span>Back</span>
+        </Link>
+      </div>
+
       {/* Main content */}
       <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4">
         {/* Logo */}
@@ -81,23 +92,6 @@ export default function AdminLoginPage() {
               {isLoading ? "Logging in..." : "LOG IN"}
             </Button>
           </form>
-
-          {/* Footer links */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-1 text-center text-sm">
-            <Link
-              href="/admin/forgot-password"
-              className="text-blue-600 hover:underline"
-            >
-              Forgot Username / Password?
-            </Link>
-            <span className="text-gray-400">/</span>
-            <Link
-              href="/admin/register"
-              className="text-blue-600 hover:underline"
-            >
-              Create New Account
-            </Link>
-          </div>
         </div>
       </div>
 
