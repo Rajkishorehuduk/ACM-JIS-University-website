@@ -22,9 +22,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
-        <AuthProvider>
+        <Providers>
           <Suspense fallback={null}>{children}</Suspense>
-        </AuthProvider>
+        </Providers>
         <Analytics />
       </body>
     </html>
