@@ -37,9 +37,19 @@ export function SiteHeader() {
             <a href="#contact">Contact</a>
           </Button>
         </nav>
-        <Button asChild size="sm" variant="outline">
-          <Link href="/admin/login">Admin Login</Link>
-        </Button>
+        {isAuthenticated ? (
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={logout}
+          >
+            Logout
+          </Button>
+        ) : (
+          <Button asChild size="sm" variant="outline">
+            <Link href="/admin/login">Admin Login</Link>
+          </Button>
+        )}
         <button aria-label="Toggle menu" className="md:hidden" onClick={() => setOpen((v) => !v)}>
           <span className="i-lucide-menu h-6 w-6" />
         </button>
