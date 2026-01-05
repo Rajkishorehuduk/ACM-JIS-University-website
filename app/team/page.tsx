@@ -260,16 +260,9 @@ export default function FullTeamPage() {
       <div className="mx-auto max-w-6xl px-4 py-16">
       <div className="mb-10 flex items-center justify-between">
         <h1 className="text-pretty text-4xl font-bold tracking-tight">Meet Our Team</h1>
-        <div className="flex items-center gap-4">
-          {isAuthenticated && (
-            <Button className="bg-blue-600 hover:bg-blue-700">
-              Add/Manage Members
-            </Button>
-          )}
-          <Link href="/" className="text-primary underline underline-offset-4">
-            Back to home
-          </Link>
-        </div>
+        <Link href="/" className="text-primary underline underline-offset-4">
+          Back to home
+        </Link>
       </div>
 
       <div className="text-center mb-16">
