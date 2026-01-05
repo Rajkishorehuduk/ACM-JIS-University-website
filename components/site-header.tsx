@@ -18,7 +18,7 @@ export function SiteHeader() {
           />
           <span className="text-lg">JIS University ACM Student Chapter</span>
         </Link>
-        <nav className={cn("items-center gap-6 md:flex", open ? "flex" : "hidden")}>
+        <nav className={cn("flex items-center gap-6", open ? "absolute left-0 top-full w-full flex-col border-t bg-background p-4 md:static md:border-0 md:bg-transparent md:p-0" : "hidden md:flex")}>
           <a href="#about" className="text-sm text-muted-foreground hover:text-foreground">
             About
           </a>
@@ -35,6 +35,9 @@ export function SiteHeader() {
             <a href="#contact">Contact</a>
           </Button>
         </nav>
+        <Button asChild size="sm" variant="outline">
+          <Link href="/admin/login">Admin Login</Link>
+        </Button>
         <button aria-label="Toggle menu" className="md:hidden" onClick={() => setOpen((v) => !v)}>
           <span className="i-lucide-menu h-6 w-6" />
         </button>
