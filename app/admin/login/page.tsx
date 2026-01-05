@@ -57,8 +57,8 @@ export default function AdminLoginPage() {
         </div>
 
         {/* Login form card */}
-        <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
-          <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl" suppressHydrationWarning>
+          <form onSubmit={handleSubmit} className="space-y-6" suppressHydrationWarning>
             {/* Username field */}
             <div className="space-y-2">
               <input
@@ -67,6 +67,7 @@ export default function AdminLoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
+                suppressHydrationWarning
                 className="login-input w-full rounded-lg border-2 border-blue-400 px-4 py-3 text-sm placeholder-gray-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-0"
               />
             </div>
@@ -79,6 +80,7 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                suppressHydrationWarning
                 className="login-input w-full rounded-lg border-2 border-blue-400 px-4 py-3 text-sm placeholder-gray-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-0"
               />
             </div>
