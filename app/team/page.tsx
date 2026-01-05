@@ -306,11 +306,16 @@ export default function FullTeamPage() {
           ))}
       </div>
 
-      {isAuthenticated && (
-        <div className="mt-16 flex justify-center">
-          <Button className="bg-blue-600 hover:bg-blue-700 px-8 py-3 text-base">
-            Add/Manage Members
-          </Button>
+      {isMounted && (
+        <div className="mt-16 flex flex-col items-center gap-4">
+          {isAuthenticated && (
+            <Button className="bg-blue-600 hover:bg-blue-700 px-8 py-3 text-base">
+              Add/Manage Members
+            </Button>
+          )}
+          <p className="text-xs text-gray-500">
+            Debug - Mounted: {isMounted ? 'yes' : 'no'} | Authenticated: {isAuthenticated ? 'yes' : 'no'}
+          </p>
         </div>
       )}
     </div>
