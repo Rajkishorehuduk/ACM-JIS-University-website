@@ -12,15 +12,31 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [username, setUsername] = useState<string | null>(null)
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    // Initialize from localStorage if available
+    if (typeof window !== "undefined") {
+      const storedAuth = localStorage.getItem("isAuthenticated")
+      return storedAuth === "true"
+    }
+    return false
+  })
+  const [username, setUsername] = useState<string | null>(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("username")
+    }
+    return null
+  })
 
   useEffect(() => {
+    // Sync with localStorage changes
     const storedAuth = localStorage.getItem("isAuthenticated")
     const storedUsername = localStorage.getItem("username")
     if (storedAuth === "true" && storedUsername) {
       setIsAuthenticated(true)
       setUsername(storedUsername)
+    } else {
+      setIsAuthenticated(false)
+      setUsername(null)
     }
   }, [])
 
