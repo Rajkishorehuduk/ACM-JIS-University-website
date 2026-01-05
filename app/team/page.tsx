@@ -5,6 +5,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import Link from "next/link"
+import { SiteHeader } from "@/components/site-header"
+import { useAuth } from "@/lib/auth-context"
 
 type TeamMember = {
   name: string
@@ -250,9 +252,12 @@ function TeamSection({ title, members }: { title: string; members: TeamMember[] 
 
 export default function FullTeamPage() {
   const [isExpanded, setIsExpanded] = React.useState(false)
+  const { isAuthenticated } = useAuth()
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16">
+    <>
+      <SiteHeader />
+      <div className="mx-auto max-w-6xl px-4 py-16">
       <div className="mb-10 flex items-center justify-between">
         <h1 className="text-pretty text-4xl font-bold tracking-tight">Meet Our Team</h1>
         <Link href="/" className="text-primary underline underline-offset-4">
@@ -295,6 +300,15 @@ export default function FullTeamPage() {
             <TeamSection key={section.key} title={section.title} members={section.members} />
           ))}
       </div>
+
+      {isAuthenticated && (
+        <div className="mt-16 flex justify-center">
+          <Button className="bg-blue-600 hover:bg-blue-700 px-8 py-3 text-base">
+            Add/Manage Members
+          </Button>
+        </div>
+      )}
     </div>
+    </>
   )
 }
