@@ -2,18 +2,33 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { useAuth } from "@/lib/auth-context"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 export default function AdminLoginPage() {
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState("")
+  const { login } = useAuth()
+  const router = useRouter()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError("")
     setIsLoading(true)
-    // TODO: Implement actual login logic here
-    setTimeout(() => setIsLoading(false), 1000)
+
+    const success = login(username, password)
+
+    if (success) {
+      setTimeout(() => {
+        router.push("/")
+      }, 500)
+    } else {
+      setError("Invalid username or password")
+      setIsLoading(false)
+    }
   }
 
   return (
